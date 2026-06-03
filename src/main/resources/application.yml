@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: trade-risk-api
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/traderisk
+    username: trader
+    password: ${DB_PASSWORD:trader123}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: non_null
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  risk:
+    var-confidence: 0.95
+    var-horizon-days: 10
+    margin-initial-pct: 0.15
+    margin-maintenance-pct: 0.10
